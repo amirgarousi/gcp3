@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>نقشه نقاط کنترل زمینی</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="نقشه"></div>
+
+<div class="topbar">
+  <div class="status" id="status">در انتظار GPS…</div>
+  <select id="basemap" aria-label="نقشه پایه">
+    <option value="gsat">ماهواره Google</option>
+    <option value="ghyb">ماهواره Google + نام‌ها</option>
+    <option value="bing">ماهواره Bing</option>
+    <option value="sat">ماهواره Esri</option>
+    <option value="osm">خیابان (OSM)</option>
+    <option value="topo">توپوگرافی</option>
+  </select>
+</div>
+
+<div class="side">
+  <button id="btnFollow" class="round" title="رفتن به موقعیت من" aria-label="رفتن به موقعیت من">◎</button>
+  <button id="btnHull" class="round" title="نمایش محدوده نقاط" aria-label="نمایش محدوده نقاط">⬡</button>
+  <button id="btnFit" class="round" title="نمایش همه" aria-label="نمایش همه">⤢</button>
+</div>
+
+<div class="bottom">
+  <button id="btnMark" class="mark">ثبت نقطه در موقعیت من</button>
+  <button id="btnPanel" class="ghost">نقاط (<span id="cnt">۰</span>)</button>
+  <button id="btnMenu" class="ghost">فایل‌ها</button>
+</div>
+
+<section id="panel" class="sheet" hidden>
+  <header><h2>نقاط ثبت‌شده</h2><button class="x" data-close>×</button></header>
+  <div id="stats" class="stats"></div>
+  <ul id="list"></ul>
+  <div class="row">
+    <button id="exKml">خروجی KML</button>
+    <button id="exCsv">خروجی CSV</button>
+    <button id="clear" class="danger">پاک کردن همه</button>
+  </div>
+<footer class="credit"><span>تهیه‌شده توسط</span><b>امیررضا گروسی</b><span>کارشناس ارشد نقشه‌برداری</span></footer></section>
+
+<section id="menu" class="sheet" hidden>
+  <header><h2>فایل‌ها</h2><button class="x" data-close>×</button></header>
+  <p class="hint">فایل KML یا KMZ را انتخاب کنید تا روی نقشه نمایش داده شود.</p>
+  <label class="file">انتخاب KML / KMZ<input id="file" type="file" accept=".kml,.kmz" multiple hidden></label>
+  <ul id="layers"></ul>
+  <p class="hint">اگر نقاط کنترل برنامه‌ریزی‌شده را به‌صورت KML وارد کنید، می‌توانید هنگام پخش، نقاط واقعی را کنار آن‌ها ببینید.</p>
+  <footer class="credit"><span>تهیه‌شده توسط</span><b>امیررضا گروسی</b><span>کارشناس ارشد نقشه‌برداری</span></footer>
+</section>
+
+<div id="toast" role="status"></div>
+<script src="lib/leaflet.js"></script>
+<script src="lib/jszip.min.js"></script>
+<script src="lib/togeojson.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
